@@ -3,8 +3,6 @@
 [sponge_amplicon_pipeline_v2.py](https://github.com/user-attachments/files/36346732/sponge_amplicon_pipeline_v2.py)
 The pipeline accepts one FASTQ file per execution. It does not perform taxonomic identification: compare the final consensus sequences with an appropriate reference database (for example, using a separate BLAST analysis) and/or include them in downstream phylogenetic analyses.
 
-####################################################################################################################################################################################################################################
-
 ##2. Workflow and logical sequence
 
 The steps below follow the order implemented in the script.
@@ -93,8 +91,6 @@ The pipeline writes the final abundance table, processing metrics, log, consensu
 
 Interpretation limit: the script explicitly reports that no taxonomic identification was performed. A predominant cluster is the consensus with the largest number of unambiguously assigned reads; it should not automatically be interpreted as a sponge, an epibiont, or a particular taxon without independent taxonomic evidence.
 
-####################################################################################################################################################################################################################################
-
 ## 3. Software requirements and version information
 
 ### Required software
@@ -127,8 +123,6 @@ The following external-tool versions were confirmed in the user's Ubuntu `phylo_
 | minimap2 | 2.27-r1193 |
 | VSEARCH | 2.30.0 (`v2.30.0_linux_x86_64`) |
 
-####################################################################################################################################################################################################################################
-
 ## 4. Input preparation and prerequisites
 
 ### 4.1 Prepare one FASTQ file per sample and amplicon
@@ -159,8 +153,6 @@ The user does not need to know the expected amplicon length to run the pipeline:
 
 By default, results are written to a directory next to the input file, named `<sample>_sponge_pipeline`. Alternatively, specify a directory with `-o`. If the selected output directory already exists and is not empty, the pipeline stops unless `--force` is supplied. Use `--force` only when reusing that directory is intentional.
 
-####################################################################################################################################################################################################################################
-
 ## 5. Output structure
 
 The output directory contains the following main components:
@@ -179,8 +171,6 @@ The output directory contains the following main components:
 | `report.html` | Summary report for the run. |
 
 By default, the script removes the NGSpeciesID `sorted.fastq` intermediate file at the end of a successful run. Use `--keep-intermediate` to retain that file. This option does not preserve every intermediate file produced by all tools.
-
-####################################################################################################################################################################################################################################
 
 ## 6. Command-line arguments
 
@@ -250,9 +240,6 @@ The linked-primer strategy retains the sequence between the primer pair. Reads w
 | `--dry-run` | Validates the input and displays planned commands without running the external tools. |
 | `--version` | Displays the pipeline version and exits. |
 | `-h`, `--help` | Displays the command-line help message and exits. |
-
-
-####################################################################################################################################################################################################################################
 
 ## 7. Usage examples
 
